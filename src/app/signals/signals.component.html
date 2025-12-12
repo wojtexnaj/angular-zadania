@@ -1,0 +1,14 @@
+<div class="p-2">
+  <button class="btn btn-primary me-2" (click)="generateNumber()">
+    Generate number
+  </button>
+  <button class="btn btn-primary me-2" (click)="updateInitialNumber(true)">
+    Update initial number + 2
+  </button>
+  <button class="btn btn-primary" (click)="updateInitialNumber()">
+    Update initial number - 2
+  </button>
+  <p class="mt-2">Initial number: {{ initialNumber() }}</p>
+  <p class="mt-2">Generated number: {{ generatedNumber() || "-" }}</p>
+  <p class="mt-2">Number added: {{ numbersAdded() || "-" }}</p>
+</div>

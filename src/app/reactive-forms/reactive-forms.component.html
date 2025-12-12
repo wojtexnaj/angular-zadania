@@ -1,0 +1,75 @@
+<div class="p-2">
+  <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <div class="input-group mb-3">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="First name"
+        aria-label="firstName"
+        aria-describedby="basic-addon1"
+        formControlName="firstName"
+      />
+
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Last name"
+        aria-label="firstName"
+        aria-describedby="basic-addon1"
+        formControlName="lastName"
+      />
+
+      <input
+        type="email"
+        class="form-control"
+        placeholder="Email"
+        aria-label="firstName"
+        aria-describedby="basic-addon1"
+        formControlName="email"
+      />
+    </div>
+
+    <app-custom-input formControlName="myField"></app-custom-input>
+
+    <div class="mt-2" formArrayName="phones">
+      <div *ngFor="let phoneControl of phones.controls; let i = index">
+        <input
+          type="phone"
+          class="form-control"
+          placeholder="Phone"
+          aria-label="phone"
+          aria-describedby="basic-addon1"
+          [formControl]="phoneControl"
+        />
+        <button
+          type="button"
+          class="btn btn-primary mt-2 mb-2"
+          (click)="removePhone(i)"
+        >
+          Remove phone
+        </button>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary me-2" (click)="addPhone()">
+      Add phone
+    </button>
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="!profileForm.valid"
+    >
+      Send
+    </button>
+  </form>
+
+  <div class="border border-primary mt-2 p-2">
+    <p>First name: {{ (profileData$ | async)?.firstName }}</p>
+    <p>Last name: {{ (profileData$ | async)?.lastName }}</p>
+    <p>Email: {{ (profileData$ | async)?.email }}</p>
+    <p>My field: {{ (profileData$ | async)?.myField }}</p>
+    @for (phone of (profileData$ | async)?.phones; track $index) {
+    <p>Phone: {{ phone }}</p>
+    }
+  </div>
+</div>

@@ -1,2 +1,6 @@
-<p>web-workers works!</p>
-<button (click)="doWebWorkerJob()">Click</button>
+<div class="p-2">
+  <button type="button" class="btn btn-primary" (click)="doWebWorkerJob()">
+    Click
+  </button>
+  <p class="mt-2">Result: {{ result ?? "-" }}</p>
+</div>

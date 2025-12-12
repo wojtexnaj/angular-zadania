@@ -1,2 +1,49 @@
-<app-web-workers></app-web-workers>
-<app-indexed-db></app-indexed-db>
+<div class="p-4">
+  <div class="card">
+    <div class="card-header">
+      <ul class="nav nav-pills card-header-pills">
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            [routerLink]="[APP_ROUTES.INDEXED_DB]"
+            routerLinkActive="active"
+            >Indexed DB</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            [routerLink]="[APP_ROUTES.REACTIVE_FORMS]"
+            routerLinkActive="active"
+            >Reactive forms</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            [routerLink]="[APP_ROUTES.SIGNALS]"
+            routerLinkActive="active"
+            >Signals</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            [routerLink]="[APP_ROUTES.WEB_WORKERS]"
+            routerLinkActive="active"
+            >Web workers</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            [routerLink]="[APP_ROUTES.NG_ZONE]"
+            routerLinkActive="active"
+            >Ng zone</a
+          >
+        </li>
+      </ul>
+    </div>
+    <router-outlet />
+  </div>
+</div>

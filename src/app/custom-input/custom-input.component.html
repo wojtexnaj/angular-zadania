@@ -1,0 +1,10 @@
+<input
+  type="text"
+  class="form-control"
+  placeholder="My field"
+  aria-label="myField"
+  aria-describedby="basic-addon1"
+  [value]="value"
+  (input)="updateValue($event)"
+  (blur)="onTouched()"
+/>

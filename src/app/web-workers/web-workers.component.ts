@@ -6,11 +6,14 @@ import { Component } from '@angular/core';
   styleUrls: ['./web-workers.component.scss'],
 })
 export class WebWorkersComponent {
+  protected result = null;
+
   protected doWebWorkerJob() {
     if (typeof Worker !== 'undefined') {
       // Create a new
       const worker = new Worker(new URL('./app.worker', import.meta.url));
       worker.onmessage = ({ data }) => {
+        this.result = data.result;
         console.log(`page got message: ${data.result}`);
       };
       worker.postMessage('hello');

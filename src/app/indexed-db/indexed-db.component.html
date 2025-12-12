@@ -1,3 +1,21 @@
-<p>indexed-db works!</p>
-<button (click)="add()">Add</button>
-<button (click)="clean()">Clean</button>
+<div class="p-2">
+  <button type="button" class="btn btn-primary me-2" (click)="add()">
+    Add
+  </button>
+  <button type="button" class="btn btn-primary" (click)="clean()">Clean</button>
+
+  <p class="mt-2">
+    Added product: @if(this.addedProduct) {
+    {{ this.addedProduct | json }}
+    } @else { - }
+  </p>
+
+  <p class="mt-2">
+    Products: @if(this.products) { @for (item of this.products; track $index) {
+    <span class="d-block">{{ item | json }}</span>
+
+    } } @else { - }
+  </p>
+
+  <p class="mt-2">Count products: {{ this.countProducts }}</p>
+</div>
