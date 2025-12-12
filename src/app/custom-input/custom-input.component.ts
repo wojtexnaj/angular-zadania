@@ -2,16 +2,17 @@ import { Component, forwardRef } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 @Component({
-  selector: 'app-custom-input',
-  templateUrl: './custom-input.component.html',
-  styleUrl: './custom-input.component.scss',
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => CustomInputComponent),
-      multi: true,
-    },
-  ],
+    selector: 'app-custom-input',
+    templateUrl: './custom-input.component.html',
+    styleUrl: './custom-input.component.scss',
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => CustomInputComponent),
+            multi: true,
+        },
+    ],
+    standalone: false
 })
 export class CustomInputComponent implements ControlValueAccessor {
   value: any;

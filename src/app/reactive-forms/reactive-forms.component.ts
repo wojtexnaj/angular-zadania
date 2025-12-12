@@ -7,9 +7,10 @@ import {
 } from '@angular/forms';
 
 @Component({
-  selector: 'app-reactive-forms',
-  templateUrl: './reactive-forms.component.html',
-  styleUrl: './reactive-forms.component.scss',
+    selector: 'app-reactive-forms',
+    templateUrl: './reactive-forms.component.html',
+    styleUrl: './reactive-forms.component.scss',
+    standalone: false
 })
 export class ReactiveFormsComponent {
   constructor(private fb: FormBuilder) {}

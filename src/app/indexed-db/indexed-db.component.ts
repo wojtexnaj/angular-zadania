@@ -3,9 +3,10 @@ import { IndexedDbService } from './services/indexed-db.service';
 import { Product } from './types/product.type';
 
 @Component({
-  selector: 'app-indexed-db',
-  templateUrl: './indexed-db.component.html',
-  styleUrls: ['./indexed-db.component.scss'],
+    selector: 'app-indexed-db',
+    templateUrl: './indexed-db.component.html',
+    styleUrls: ['./indexed-db.component.scss'],
+    standalone: false
 })
 export class IndexedDBComponent implements OnInit {
   constructor(private db: IndexedDbService) {}

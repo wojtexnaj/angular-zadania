@@ -1,9 +1,10 @@
 import { Component, NgZone } from '@angular/core';
 
 @Component({
-  selector: 'app-ng-zone',
-  templateUrl: './ng-zone.component.html',
-  styleUrl: './ng-zone.component.scss',
+    selector: 'app-ng-zone',
+    templateUrl: './ng-zone.component.html',
+    styleUrl: './ng-zone.component.scss',
+    standalone: false
 })
 export class NgZoneComponent {
   protected counter = 0;
