@@ -1,0 +1,77 @@
+<div class="p-2">
+  <div class="p-2">
+    <h2>1. On Idle (Domyślne)</h2>
+    @defer (on idle) {
+    <app-heavy />
+    } @placeholder {
+    <p>Czekam na bezczynność przeglądarki...</p>
+    }
+  </div>
+  <div class="p-2">
+    <h2>2. On Viewport</h2>
+    @defer (on viewport) {
+    <app-heavy />
+    } @placeholder {
+    <p>Przewiń stronę, aby załadować ten komponent...</p>
+    }
+  </div>
+  <div class="p-2">
+    <h2>3. On Interaction</h2>
+    <button type="button" class="btn btn-primary" #interactionButton>
+      Kliknij tutaj, aby załadować sekcję poniżej
+    </button>
+
+    @defer (on interaction(interactionButton)) {
+    <app-heavy class="d-block mt-2" />
+    }
+  </div>
+  <div class="p-2">
+    <h2>4. On Hover</h2>
+    @defer (on hover) {
+    <app-heavy />
+    }@placeholder {
+    <p>Najedz kursorem, aby załadować ten komponent...</p>
+    }
+  </div>
+  <div class="p-2">
+    <h2>5. On Timer</h2>
+    @defer (on timer(3000ms)) {
+    <app-heavy />
+    } @placeholder {
+    <p>Czekam 3 sekundy na załadowanie...</p>
+    }
+  </div>
+  <div class="p-2">
+    <h2>6. On Immediate</h2>
+    @defer (on immediate) {
+    <app-heavy />
+    }
+  </div>
+  <div class="p-2">
+    <h2>7. When (Warunkowe)</h2>
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="showHeavyComponent.set(true)"
+    >
+      Pokaż komponent ręcznie
+    </button>
+
+    @defer (when showHeavyComponent()) {
+    <app-heavy class="d-block mt-2" />
+    } @placeholder {
+    <p class="pt-2">Komponent ukryty, dopóki sygnał nie będzie true.</p>
+    }
+  </div>
+  <div class="p-2">
+    <h2>8. Prefetch & Defer</h2>
+    @defer (on viewport; prefetch on idle) {
+    <app-heavy />
+    }@placeholder {
+    <p class="pt-2">
+      Prefetch pobierze JS chunk gdy przeglądarka jest bezczynna Defer wyświetli
+      komponent, gdy wejdzie w viewport
+    </p>
+    }
+  </div>
+</div>

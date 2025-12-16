@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core';
 import { ReactiveFormsComponent } from './reactive-forms.component';
-import { CustomInputComponent } from './components/custom-input/custom-input.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { AsyncPipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
+import { CustomInputComponent } from './components/custom-input/custom-input.component';
 
 const routes: Routes = [
   {
@@ -13,7 +13,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [ReactiveFormsModule, AsyncPipe, RouterModule.forChild(routes)],
+  imports: [CommonModule, ReactiveFormsModule, RouterModule.forChild(routes)],
   declarations: [ReactiveFormsComponent, CustomInputComponent],
   providers: [],
 })

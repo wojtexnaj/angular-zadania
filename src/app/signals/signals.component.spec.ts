@@ -8,10 +8,9 @@ describe('SignalsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SignalsComponent]
-    })
-    .compileComponents();
-    
+      providers: [SignalsComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(SignalsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

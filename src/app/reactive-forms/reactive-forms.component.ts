@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   FormArray,
   FormBuilder,
@@ -7,13 +7,13 @@ import {
 } from '@angular/forms';
 
 @Component({
-    selector: 'app-reactive-forms',
-    templateUrl: './reactive-forms.component.html',
-    styleUrl: './reactive-forms.component.scss',
-    standalone: false
+  selector: 'app-reactive-forms',
+  templateUrl: './reactive-forms.component.html',
+  styleUrl: './reactive-forms.component.scss',
+  standalone: false,
 })
 export class ReactiveFormsComponent {
-  constructor(private fb: FormBuilder) {}
+  private fb = inject(FormBuilder);
 
   protected profileForm = this.fb.group({
     firstName: ['', Validators.required],

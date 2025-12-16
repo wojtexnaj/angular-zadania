@@ -4,4 +4,6 @@ export const APP_ROUTES = {
   REACTIVE_FORMS: 'reactive-forms',
   SIGNALS: 'signals',
   NG_ZONE: 'ng-zone',
+  ZADANIA: 'zadania',
+  RXJS: 'rxjs',
 };

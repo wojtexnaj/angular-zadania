@@ -1,14 +1,14 @@
-import { Component, NgZone } from '@angular/core';
+import { Component, inject, NgZone } from '@angular/core';
 
 @Component({
-    selector: 'app-ng-zone',
-    templateUrl: './ng-zone.component.html',
-    styleUrl: './ng-zone.component.scss',
-    standalone: false
+  selector: 'app-ng-zone',
+  templateUrl: './ng-zone.component.html',
+  styleUrl: './ng-zone.component.scss',
+  standalone: false,
 })
 export class NgZoneComponent {
+  private ngZone = inject(NgZone);
   protected counter = 0;
-  constructor(private ngZone: NgZone) {}
 
   protected startHeavyTask() {
     this.ngZone.runOutsideAngular(() => {

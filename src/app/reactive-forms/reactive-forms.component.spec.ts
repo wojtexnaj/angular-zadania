@@ -8,10 +8,9 @@ describe('ReactiveFormsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ReactiveFormsComponent]
-    })
-    .compileComponents();
-    
+      providers: [ReactiveFormsComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(ReactiveFormsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

@@ -1,0 +1,91 @@
+<div class="p-2">
+  <div class="p-2">
+    Spłaszczenie tablicy: [[1,2,3],[4,5,6]] => {{ flattenArray | json }}
+  </div>
+  <div class="p-2">
+    Podmiana wartości między zmiennymi: let a = 10; let b = 20; =>
+    {{ variableReplacement }}
+  </div>
+  <div class="p-2">
+    <div class="input-group mb-3">
+      <input
+        [(ngModel)]="input"
+        type="text"
+        class="form-control"
+        placeholder="Podaj liczby"
+        aria-label="numbers"
+        aria-describedby="basic-addon1"
+      />
+    </div>
+    Wyświetl najczęściej występujący symbol=>
+    {{ findMostFrequentNumbers }}
+  </div>
+  <div class="p-2">
+    <button type="button" class="btn btn-primary" (click)="displayUser(1)">
+      Pobież(Promise) usera
+    </button>
+    @defer (when !!user) {
+    <p class="mt-2">User: {{ user | json }}</p>
+    }@placeholder { @if(loading) {
+    <div class="mt-2">
+      <div class="loader"></div>
+    </div>
+    } @else {
+    <p class="mt-2">Tutaj pojawi się user po 2s po naciśnięciu przycisku</p>
+    } }
+  </div>
+  <div class="mt-2">
+    Czy słowa są anagrami?
+    <div class="input-group mt-2">
+      <input
+        [(ngModel)]="text1"
+        type="text"
+        class="form-control"
+        placeholder="Pierwsze słow"
+        aria-label="firstWord"
+      />
+      <input
+        [(ngModel)]="text2"
+        type="text"
+        class="form-control"
+        placeholder="Drugie słowo"
+        aria-label="secondWord"
+      />
+    </div>
+    <p class="mt-2">Wynik: {{ areAnagrams }}</p>
+  </div>
+  <div class="mt-2">
+    Unikalne elementy
+    <div class="input-group mt-2">
+      <input
+        [(ngModel)]="elements"
+        type="text"
+        class="form-control"
+        placeholder="Znaki"
+        aria-label="elements"
+      />
+    </div>
+    <p class="mt-2">Wynik: {{ uniqElements }}</p>
+  </div>
+
+  <div class="mt-2">
+    Debounce
+    <div class="input-group mt-2">
+      <input
+        [(ngModel)]="debounceTime"
+        min="1"
+        type="number"
+        class="form-control"
+        placeholder="Debunce time"
+        aria-label="debunceTime"
+      />
+      <input
+        (input)="debounceFunc($event)"
+        type="text"
+        class="form-control"
+        placeholder="Słowo do wysłania"
+        aria-label="wordToSend"
+      />
+    </div>
+  </div>
+</div>

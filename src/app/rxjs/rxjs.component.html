@@ -1,0 +1,180 @@
+<div class="p-2">
+  <div class="p-2 d-flex align-items-center">
+    <div class="me-2">fromEvent</div>
+    <button #buttonFromEvent class="btn btn-primary me-2">Click</button>
+    <div>Rezultat: {{ clicksFromEvent$ | async | json }}</div>
+  </div>
+
+  <div>
+    <div class="p-2 d-flex align-items-center">
+      <div class="me-2">switchMap</div>
+      <button #buttonSwitchMap class="btn btn-primary me-2">Click</button>
+
+      <div *ngIf="(clicksSwitchMap$ | async) || true">
+        Rezultat:
+        {{
+          progressBarPrecentSwitchMap === 100
+            ? "Koniec"
+            : progressBarPrecentSwitchMap
+        }}
+      </div>
+    </div>
+    <div
+      class="progress"
+      role="progressbar"
+      aria-label="Basic example"
+      aria-valuenow="25"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div
+        class="progress-bar"
+        [style.width]="progressBarPrecentSwitchMap + '%'"
+      ></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="p-2 d-flex align-items-center">
+      <div class="me-2">exhaustMap</div>
+      <button #buttonExhaustMap class="btn btn-primary me-2">Click</button>
+
+      <div *ngIf="(clicksExhaustMap$ | async) || true">
+        Rezultat:
+        {{
+          progressBarPrecentExhaustMap === 100
+            ? "Koniec"
+            : progressBarPrecentExhaustMap
+        }}
+      </div>
+    </div>
+    <div
+      class="progress"
+      role="progressbar"
+      aria-label="Basic example"
+      aria-valuenow="25"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div
+        class="progress-bar"
+        [style.width]="progressBarPrecentExhaustMap + '%'"
+      ></div>
+    </div>
+  </div>
+
+  <div class="p-2 d-flex align-items-center">
+    <div class="me-2">mergeMap</div>
+    <button #buttonMergeMap class="btn btn-primary me-2">Click</button>
+    <div>Resultat: {{ clicksMergeMap$ | async }}</div>
+  </div>
+
+  <div class="p-2 d-flex align-items-center">
+    <div class="me-2">concatMap</div>
+    <button #buttonConcatMap class="btn btn-primary me-2">Click</button>
+    <span class="me-2">Liczba zapytań: {{ numOfRequestsConcatMap }}</span>
+    <div>Resultat: {{ clicksConcatMap$ | async }}</div>
+  </div>
+
+  <div class="p-2 d-flex align-items-center">
+    <div class="me-2">combineLatest</div>
+    <button #buttoncombineLatest1 class="btn btn-primary me-2">Click1</button>
+    <button #buttoncombineLatest2 class="btn btn-primary me-2">Click2</button>
+  </div>
+  <div class="p-2">
+    <div class="me-2">Pierwsze źródło: {{ combineLatestFirstSource }}</div>
+    <div class="me-2">Drugie źródło: {{ combineLatestSecondtSource }}</div>
+    <div>Resultat: {{ combineLatest$ | async }}</div>
+  </div>
+
+  <div class="p-2">
+    <div class="mt=2">zip</div>
+    <div class="input-group mt-2">
+      <input
+        #inputZip1
+        type="text"
+        class="form-control"
+        placeholder="Pierwsze źródło"
+        aria-label="firstSource"
+        aria-describedby="basic-addon1"
+      />
+
+      <input
+        #inputZip2
+        type="text"
+        class="form-control"
+        placeholder="Drugie źródło"
+        aria-label="secondSource"
+        aria-describedby="basic-addon1"
+      />
+    </div>
+
+    <div class="input-group mt-2">
+      <input
+        #inputZip3
+        type="text"
+        class="form-control"
+        placeholder="Trzecie źródło"
+        aria-label="thirdSource"
+        aria-describedby="basic-addon1"
+      />
+
+      <input
+        #inputZip4
+        type="text"
+        class="form-control"
+        placeholder="Czwarte źródło"
+        aria-label="fourthSource"
+        aria-describedby="basic-addon1"
+      />
+    </div>
+    <div class="p-2">
+      <div>1 źródło: {{ inputZip1.value }}</div>
+      <div>2 źródło: {{ inputZip2.value }}</div>
+      <div>3 źródło: {{ inputZip3.value }}</div>
+      <div>4 źródło: {{ inputZip4.value }}</div>
+      <div>Rezultat: {{ zip$ | async }}</div>
+    </div>
+  </div>
+
+  <div class="p-2 d-flex align-items-center">
+    <div class="me-2">forkJoin</div>
+    <button (click)="forkJoinClick()" class="btn btn-primary me-2">
+      Click1
+    </button>
+  </div>
+  <div class="p-2">
+    <div
+      class="progress"
+      role="progressbar"
+      aria-label="Basic example"
+      aria-valuenow="25"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div
+        class="progress-bar"
+        [style.width]="progressBarPrecentForkJoin1 + '%'"
+      ></div>
+    </div>
+
+    <div
+      class="progress mt-2"
+      role="progressbar"
+      aria-label="Basic example"
+      aria-valuenow="25"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div
+        class="progress-bar"
+        [style.width]="progressBarPrecentForkJoin2 + '%'"
+      ></div>
+    </div>
+  </div>
+  <div class="p-2">
+    <div>Warość z 1 źródła: {{ forkJoinValue1 }}</div>
+    <div>Warość z 2 źródła: {{ forkJoinValue2 }}</div>
+    <div>Resultat: {{ forkJoin$ | async }}</div>
+  </div>
+</div>

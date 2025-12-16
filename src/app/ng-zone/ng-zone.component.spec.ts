@@ -8,10 +8,9 @@ describe('NgZoneComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NgZoneComponent]
-    })
-    .compileComponents();
-    
+      providers: [NgZoneComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(NgZoneComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
