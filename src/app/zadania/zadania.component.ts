@@ -24,7 +24,7 @@ export class ZadaniaComponent {
     return `let a: ${a}; let b: ${b}`;
   }
 
-  // Znajdź najczęśćiej występuące liczby
+  // Znajdź najczęściej występujące liczby
   protected input = '';
   protected get findMostFrequentNumbers(): string {
     const arr = [...this.input];
